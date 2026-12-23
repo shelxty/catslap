@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dvspuyemue4r8"]
+
+[ext_resource type="Script" uid="uid://brfsmyj8ye4fe" path="res://TitleScreen.cs" id="1_cjnew"]
+[ext_resource type="Script" uid="uid://dqpw7ukh3qtp2" path="res://control.gd" id="2_goadl"]
+
+[node name="TitleScreen" type="Control" unique_id=1374201323]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cjnew")
+Health = null
+
+[node name="Control" type="Control" parent="." unique_id=1451835469]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_goadl")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1646701539]
