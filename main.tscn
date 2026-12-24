@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cyvthprg8hptr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rbrh"]
+size = Vector2(1000, 71)
+
+[node name="Main" type="Node2D" unique_id=1368878846]
+
+[node name="Detector" type="Node2D" parent="." unique_id=1749055872]
+
+[node name="Area2D" type="Area2D" parent="Detector" unique_id=596195610]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector/Area2D" unique_id=861174717]
+position = Vector2(486, 514.5)
+shape = SubResource("RectangleShape2D_5rbrh")

@@ -1,0 +1,82 @@
+using Godot;
+using System;
+using System.Diagnostics;
+using System.Reflection.Metadata.Ecma335;
+
+public partial class Main : Node2D
+{
+	[Export] public PackedScene[] ArrowScenes; // 4 arrow scenes 
+	[Export] public float[] LaneX = { 300f, 400f, 500f, 600f }; // this is a 1d array of floats (their x-positions)
+	[Export] public float SpawnY = -50f; // this is the spawn y-coordinates for the arrows
+	[Export] public float SpawnInterval = 0.8f; // secs b/w arrows
+
+	private Area2D _hitZone; // area where hits count (the area2d node in the main scene) 
+	public double _timer = 0; // time since last spawn
+
+	// Called when the node enters the scene tree for the first time.
+	public override void _Ready() // this runs once the moment the scene starts bc it's a ready func 
+	{
+		_hitZone = GetNode<Area2D>("Area2D"); // this finds the hit zone 
+		_hitZone.AreaExited += OnArrowExited; // are there any arrows leaving the hit zone 
+	}
+
+	//// Called every frame. 'delta' is the elapsed time since the previous frame.
+	//public override void _Process(double delta)
+	//{
+	//}
+
+	// basically what i have to do: 
+	// - spawner (when time passes interval, create random arrow in its lane)
+	// - hit detect (check which arrows are in the hit zone and remove the matching one when an action is pressed)
+	// - if an arrow leaves the hit zone w/o being hit, it's missed 
+
+	public override void _PhysicsProcess(double delta)
+	{
+		_timer += delta; // add passed time 
+		if (_timer > SpawnInterval)
+		{
+			_timer = 0; // reset timer to zero 
+			SpawnArrow();
+		}
+	}
+
+	private void SpawnArrow()
+	{
+
+
+
+		// pick a random lane for the arrow to spawn in 
+		// int lane = ArrowScenes[Random.Next(ArrowScenes.Length - 1)]; // choose a random lane from them
+		int lane = GD.RandRange(0, ArrowScenes.Length - 1); 
+
+        // var arrowSpawn = ArrowScenes.Instantiate<Arrow>() as Arrow; // yeah i dont think this works LOL
+        // var arrow1 = ArrowScenes.Instantiate(); // uhhhhh yeah not this either
+        // what i have to do is just pick a random arrow to spawn in which feels harder than it should be 
+        Arrow arrowSpawn = ArrowScenes[lane].Instantiate<Arrow>();
+		// so arrowscenes is an array at heart (?) so i just need to get the index 
+
+        if (arrowSpawn != null)
+        {
+            arrowSpawn.Position = new Vector2(LaneX[lane], SpawnY); // how to add position...?
+			// laneX is an array, lane is the position 
+            AddChild(arrowSpawn);
+        }
+    }
+
+	//private void HitTest()
+	//{
+	//	// check if an arrow's hit this space 
+	//	if 
+	//}
+
+	private void _HitBoxEntered() // im giving up i keep like... asdlkfjavdsflk;j i dont know how to signal in C#
+	{ // test if arrow is inside the hitbox rn 
+		GD.Print("test");
+		
+	}
+
+	public void OnArrowExited()
+	{
+		
+	}
+}

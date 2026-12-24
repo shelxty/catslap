@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://civcxab5r44nb"]
+
+[ext_resource type="PackedScene" uid="uid://d010o46ymimd7" path="res://parent_arrow.tscn" id="1_alovg"]
+[ext_resource type="Texture2D" uid="uid://quxtbl41ea1v" path="res://assets/uparrowgreen.png" id="2_pvg34"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wggj8"]
+size = Vector2(69, 223)
+
+[node name="ParentArrow" unique_id=1761168894 instance=ExtResource("1_alovg")]
+
+[node name="ArrowDown" parent="." index="0" unique_id=371048355]
+texture = ExtResource("2_pvg34")
+
+[node name="Up" type="Area2D" parent="." index="1" unique_id=1318609616]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Up" index="0" unique_id=1773291218]
+position = Vector2(1.5, -0.5)
+shape = SubResource("RectangleShape2D_wggj8")
