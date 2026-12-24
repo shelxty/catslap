@@ -3,12 +3,15 @@ using System;
 using System.Diagnostics;
 using System.Reflection.Metadata.Ecma335;
 
-public partial class Main : Node2D
+public partial class Main : Control
 {
 	[Export] public PackedScene[] ArrowScenes; // 4 arrow scenes 
 	[Export] public float[] LaneX = { 300f, 400f, 500f, 600f }; // this is a 1d array of floats (their x-positions)
 	[Export] public float SpawnY = -50f; // this is the spawn y-coordinates for the arrows
 	[Export] public float SpawnInterval = 0.8f; // secs b/w arrows
+
+	// [Export] public AudioStream[] HitSounds; // 5 sounds to cycle thru // nvm this didnt work because it kept cutting off the sounds
+	private AudioStreamPlayer _hitSound;
 
 	private Area2D _hitZone; // area where hits count (the area2d node in the main scene) 
 	public double _timer = 0; // time since last spawn
@@ -17,6 +20,7 @@ public partial class Main : Node2D
 	public override void _Ready() // this runs once the moment the scene starts bc it's a ready func 
 	{
 		_hitZone = GetNode<Area2D>("Detector/Area2D"); // this finds the hit zone 
+		_hitSound = GetNode<AudioStreamPlayer>("HitSound"); // plays sound each time hit 
 		_hitZone.AreaExited += OnArrowExited; // are there any arrows leaving the hit zone 
 	}
 
@@ -89,6 +93,12 @@ public partial class Main : Node2D
               // getparent() instead of just area is Arrow because the parent node is node2d and arrow connects to node2d but this is referencing the child area2d
             {
 				arrow.WasHit = true; // note that arrow instead of arrowSpawn here is because Arrow arrow is defined in the if statement
+
+				//int sound = GD.RandRange(0, HitSounds.Length - 1);
+				//_hitSound.Stream = HitSounds[sound];
+				_hitSound.Play(); // play sound if arrow was hit 
+				
+				
 				GD.Print("Arrow was hit: " + action); // output that an arrow was hit 
 				arrow.QueueFree(); // and then remove the arrow from the scene 
 				return; // im realizing so much of C# in godot is just like... same as gdscript

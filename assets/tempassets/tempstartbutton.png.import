@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2l7yks4yx5a6"
-path="res://.godot/imported/rightarrowgreen.png-aa56ff3cc4937762cc14caab2465dede.ctex"
+uid="uid://dau1ktb8u45sb"
+path="res://.godot/imported/tempstartbutton.png-b29e6aff637b071369181246c55732b2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rightarrowgreen.png"
-dest_files=["res://.godot/imported/rightarrowgreen.png-aa56ff3cc4937762cc14caab2465dede.ctex"]
+source_file="res://assets/tempassets/tempstartbutton.png"
+dest_files=["res://.godot/imported/tempstartbutton.png-b29e6aff637b071369181246c55732b2.ctex"]
 
 [params]
 

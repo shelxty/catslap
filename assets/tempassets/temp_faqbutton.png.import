@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dysgbj4xvyoim"
-path="res://.godot/imported/downarrowgreen.png-a0c99f72d9b4230d147ab313239fe8a7.ctex"
+uid="uid://cffkp1abrjnqa"
+path="res://.godot/imported/temp_faqbutton.png-408d689df0b47da9400779afb9becb1a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/downarrowgreen.png"
-dest_files=["res://.godot/imported/downarrowgreen.png-a0c99f72d9b4230d147ab313239fe8a7.ctex"]
+source_file="res://assets/tempassets/temp_faqbutton.png"
+dest_files=["res://.godot/imported/temp_faqbutton.png-408d689df0b47da9400779afb9becb1a.ctex"]
 
 [params]
 

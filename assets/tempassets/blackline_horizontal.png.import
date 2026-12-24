@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bw5gwbaqipx8o"
-path="res://.godot/imported/leftarrowgreen.png-1524d2fbe9d324f6c9f7a4665dbc2bd6.ctex"
+uid="uid://byhksrrvy2ien"
+path="res://.godot/imported/blackline_horizontal.png-5c671d8ada17f27667101b6a576e3a49.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/leftarrowgreen.png"
-dest_files=["res://.godot/imported/leftarrowgreen.png-1524d2fbe9d324f6c9f7a4665dbc2bd6.ctex"]
+source_file="res://assets/tempassets/blackline_horizontal.png"
+dest_files=["res://.godot/imported/blackline_horizontal.png-5c671d8ada17f27667101b6a576e3a49.ctex"]
 
 [params]
 

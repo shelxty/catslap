@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://quxtbl41ea1v"
-path="res://.godot/imported/uparrowgreen.png-873687158953fc0177271b6473089aed.ctex"
+uid="uid://dysgbj4xvyoim"
+path="res://.godot/imported/downarrowgreen.png-85fd65dc0810e59e83c8bf562779212d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/uparrowgreen.png"
-dest_files=["res://.godot/imported/uparrowgreen.png-873687158953fc0177271b6473089aed.ctex"]
+source_file="res://assets/tempassets/downarrowgreen.png"
+dest_files=["res://.godot/imported/downarrowgreen.png-85fd65dc0810e59e83c8bf562779212d.ctex"]
 
 [params]
 

@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://dvspuyemue4r8"]
 
 [ext_resource type="Script" uid="uid://brfsmyj8ye4fe" path="res://TitleScreen.cs" id="1_goadl"]
-[ext_resource type="Script" uid="uid://dqpw7ukh3qtp2" path="res://control.gd" id="2_goadl"]
+[ext_resource type="Texture2D" uid="uid://b35lp16iw0wgx" path="res://assets/tempassets/temptitlecard.png" id="3_o0614"]
+[ext_resource type="Texture2D" uid="uid://dau1ktb8u45sb" path="res://assets/tempassets/tempstartbutton.png" id="4_jtfbd"]
+[ext_resource type="Texture2D" uid="uid://cffkp1abrjnqa" path="res://assets/tempassets/temp_faqbutton.png" id="5_8au8e"]
+[ext_resource type="Texture2D" uid="uid://d0gcrnodr0i0n" path="res://assets/tempassets/temp_quitbutton.png" id="6_ginf8"]
+[ext_resource type="Texture2D" uid="uid://cwht6gmlwsa0r" path="res://assets/tempassets/temp_faq.png" id="6_jtfbd"]
+[ext_resource type="Texture2D" uid="uid://e2i82t1kp7" path="res://assets/tempassets/temp_xbutton.png" id="7_8au8e"]
 
 [node name="TitleScreen" type="Control" unique_id=1374201323]
 layout_mode = 3
@@ -19,6 +24,77 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("2_goadl")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1646701539]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=400041045]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleBG" type="TextureRect" parent="CanvasLayer/Panel" unique_id=175369523]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_o0614")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel" unique_id=1435683180]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -154.0
+offset_bottom = 154.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="StartButton" type="TextureButton" parent="CanvasLayer/Panel/VBoxContainer" unique_id=1370534942]
+layout_mode = 2
+texture_normal = ExtResource("4_jtfbd")
+
+[node name="FAQButton" type="TextureButton" parent="CanvasLayer/Panel/VBoxContainer" unique_id=1244302355]
+layout_mode = 2
+texture_normal = ExtResource("5_8au8e")
+
+[node name="QuitButton" type="TextureButton" parent="CanvasLayer/Panel/VBoxContainer" unique_id=1468179388]
+layout_mode = 2
+texture_normal = ExtResource("6_ginf8")
+
+[node name="FAQBG" type="TextureRect" parent="CanvasLayer/Panel" unique_id=1184937907]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -202.5
+offset_top = -162.0
+offset_right = 202.5
+offset_bottom = 162.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_jtfbd")
+stretch_mode = 3
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Panel/FAQBG" unique_id=2062666240]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="XButton" type="TextureButton" parent="CanvasLayer/Panel/FAQBG/GridContainer" unique_id=1220987419]
+layout_mode = 2
+texture_normal = ExtResource("7_8au8e")

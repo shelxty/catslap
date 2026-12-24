@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dttdxun2nipxn"]
 
 [ext_resource type="PackedScene" uid="uid://d010o46ymimd7" path="res://parent_arrow.tscn" id="1_2w7e2"]
-[ext_resource type="Texture2D" uid="uid://b2l7yks4yx5a6" path="res://assets/rightarrowgreen.png" id="2_hik5l"]
+[ext_resource type="Texture2D" uid="uid://b2l7yks4yx5a6" path="res://assets/tempassets/rightarrowgreen.png" id="2_hik5l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5rbrh"]
 size = Vector2(222, 43)
