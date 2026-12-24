@@ -16,7 +16,7 @@ public partial class Main : Node2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready() // this runs once the moment the scene starts bc it's a ready func 
 	{
-		_hitZone = GetNode<Area2D>("Area2D"); // this finds the hit zone 
+		_hitZone = GetNode<Area2D>("Detector/Area2D"); // this finds the hit zone 
 		_hitZone.AreaExited += OnArrowExited; // are there any arrows leaving the hit zone 
 	}
 
@@ -36,7 +36,15 @@ public partial class Main : Node2D
 		if (_timer > SpawnInterval)
 		{
 			_timer = 0; // reset timer to zero 
-			SpawnArrow();
+			SpawnArrow(); // self-explanatory
+		}
+
+		foreach(string action in new[] {"left", "right", "up", "down" })
+		{
+			if (Input.IsActionJustPressed(action)) // input map, with "left" "right" etc corresponding to the actual input map
+			{
+				HitBoxEntered(action); // hit an arrow (or die trying) 
+			}
 		}
 	}
 
@@ -53,14 +61,17 @@ public partial class Main : Node2D
         // var arrow1 = ArrowScenes.Instantiate(); // uhhhhh yeah not this either
         // what i have to do is just pick a random arrow to spawn in which feels harder than it should be 
         Arrow arrowSpawn = ArrowScenes[lane].Instantiate<Arrow>();
+		
+        arrowSpawn.Position = new Vector2(LaneX[lane], SpawnY);
+        AddChild(arrowSpawn);
 		// so arrowscenes is an array at heart (?) so i just need to get the index 
 
-        if (arrowSpawn != null)
-        {
-            arrowSpawn.Position = new Vector2(LaneX[lane], SpawnY); // how to add position...?
-			// laneX is an array, lane is the position 
-            AddChild(arrowSpawn);
-        }
+   //     if (arrowSpawn != null)
+   //     {
+   //         arrowSpawn.Position = new Vector2(LaneX[lane], SpawnY); // how to add position...?
+			//// laneX is an array, lane is the position 
+   //         AddChild(arrowSpawn);
+   //     }
     }
 
 	//private void HitTest()
@@ -69,14 +80,37 @@ public partial class Main : Node2D
 	//	if 
 	//}
 
-	private void _HitBoxEntered() // im giving up i keep like... asdlkfjavdsflk;j i dont know how to signal in C#
+	private void HitBoxEntered(string action) // im giving up i keep like... asdlkfjavdsflk;j i dont know how to signal in C#
 	{ // test if arrow is inside the hitbox rn 
 		GD.Print("test");
-		
-	}
+		foreach (Area2D area in _hitZone.GetOverlappingAreas())
+		{
+			if (area.GetParent() is Arrow arrow && arrow.Action == action && !arrow.WasHit) // if anything in the area is an arrow
+              // getparent() instead of just area is Arrow because the parent node is node2d and arrow connects to node2d but this is referencing the child area2d
+            {
+				arrow.WasHit = true; // note that arrow instead of arrowSpawn here is because Arrow arrow is defined in the if statement
+				GD.Print("Arrow was hit: " + action); // output that an arrow was hit 
+				arrow.QueueFree(); // and then remove the arrow from the scene 
+				return; // im realizing so much of C# in godot is just like... same as gdscript
+			} // like queue_free() is just QueueFree() yk 
+			
+		}
+        GD.Print("Nothing was hit: " + action);
+    }
 
-	public void OnArrowExited()
+	public void OnArrowExited(Area2D area) // this one is for if the arrow left the hitbox w/o being hit (so it was missed) 
 	{
-		
+		if (area.GetParent() is Arrow arrow && !arrow.WasHit) // check if hte area2d param is an arrow 
+		{
+            GD.Print("Miss: " + arrow.Action);
+            arrow.QueueFree(); // queuefree after reporting 
+			
+		}
 	}
+	
+	// after finishing this i realized i didnt distinguish between like... if an arrow was hit or not 
+	// boolean...? if it was hit then set something to true, if not then it'll be deleted upon exiting the hitbox eventually regardless
+
+	// okay so there was an error like "expression of type area2d cant be handled by type arrow" 
+	// that was because in Arrow.cs, the public partial class wasn't set to : Area2D. it was set to instead : Node2D
 }

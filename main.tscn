@@ -1,9 +1,17 @@
 [gd_scene format=3 uid="uid://cyvthprg8hptr"]
 
+[ext_resource type="Script" uid="uid://cchcr0loe47g3" path="res://Main.cs" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://civcxab5r44nb" path="res://up_arrow.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bd88qoer84ed0" path="res://down_arrow.tscn" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://d1q2j3q3gqq87" path="res://left_arrow.tscn" id="4_272bh"]
+[ext_resource type="PackedScene" uid="uid://dttdxun2nipxn" path="res://right_arrow.tscn" id="5_5vw27"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5rbrh"]
 size = Vector2(1000, 71)
 
 [node name="Main" type="Node2D" unique_id=1368878846]
+script = ExtResource("1_ig7tw")
+ArrowScenes = Array[PackedScene]([ExtResource("2_lquwl"), ExtResource("3_7mycd"), ExtResource("4_272bh"), ExtResource("5_5vw27")])
 
 [node name="Detector" type="Node2D" parent="." unique_id=1749055872]
 

@@ -6,6 +6,7 @@
 size = Vector2(109, 215)
 
 [node name="ParentArrow" unique_id=1761168894 instance=ExtResource("1_fssat")]
+Action = "down"
 
 [node name="Area2D" type="Area2D" parent="." index="1" unique_id=334985889]
 

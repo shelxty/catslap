@@ -7,6 +7,7 @@
 size = Vector2(222, 43)
 
 [node name="ParentArrow" unique_id=1761168894 instance=ExtResource("1_2w7e2")]
+Action = "right"
 
 [node name="ArrowDown" parent="." index="0" unique_id=371048355]
 texture = ExtResource("2_hik5l")
