@@ -11,7 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://u10t6dtui6ew" path="res://audio/audiotracks/carolofthebells.ogg" id="13_ycdy4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5rbrh"]
-size = Vector2(1000, 92.63837)
+size = Vector2(1000, 64.221375)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5rbrh"]
 
@@ -32,7 +32,7 @@ Transpose = -8
 [node name="Area2D" type="Area2D" parent="Detector" unique_id=596195610]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detector/Area2D" unique_id=861174717]
-position = Vector2(468.22433, 494.92944)
+position = Vector2(468.22433, 483)
 scale = Vector2(1, 1.121122)
 shape = SubResource("RectangleShape2D_5rbrh")
 
@@ -64,3 +64,12 @@ max_polyphony = 8
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=119270542]
 stream = ExtResource("13_ycdy4")
 volume_db = -21.0
+
+[node name="Label" type="Label" parent="." unique_id=140151994]
+layout_mode = 0
+offset_left = 7.787515
+offset_top = 155.0
+offset_right = 263.80206
+offset_bottom = 213.0
+theme_override_font_sizes/font_size = 30
+text = "Points: "

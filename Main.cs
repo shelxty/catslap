@@ -15,7 +15,9 @@ public partial class Main : Control
 	// 
 	[Export] public string ChartPath = "res://audio/charts/carol_full_melody.json"; // the json file 
 
-	[Export] public int Transpose = 0; 
+	[Export] public int Transpose = 0;
+
+	[Export] public string NextLevel = "res://level_2.tscn"; 
 
     private Godot.Collections.Array _songChart; // the notes 
 	//
@@ -34,6 +36,16 @@ public partial class Main : Control
 
 	private Dictionary<string, int> lanes = new();
 
+
+	
+
+	// point counter!!!!!!!!!!!!
+	private int hits = 0;
+	private int misses = 0;
+	private int total = 0;
+	private string SceneToLoad;
+	private Label ScoreLabel; 
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready() // this runs once the moment the scene starts bc it's a ready func 
 	{
@@ -43,6 +55,8 @@ public partial class Main : Control
 
 		_music = GetNode<AudioStreamPlayer>("Music");
 		_targetY = GetNode<CollisionShape2D>("Detector/Area2D/CollisionShape2D").GlobalPosition.Y; // this tis the zone height for where arrows can be hit 
+
+		ScoreLabel = GetNode<Label>("Label");
 
 		//// make the dictionary of lanes 
 		//// uhhhhhhhhhhh okay so basically turn "left" to 0, "down" to 1, "up" to 2, "right" to 3 
@@ -61,7 +75,8 @@ public partial class Main : Control
 		// okay how do i like... font size 2 these comments
 		//}
 
-		
+		_music.Finished += UponSongFinished;
+
 		// parse the json file as a C# array 
 		var notes = Json.ParseString(FileAccess.GetFileAsString(ChartPath)).AsGodotArray(); // something something i dont understand this
 
@@ -193,6 +208,8 @@ public partial class Main : Control
               // getparent() instead of just area is Arrow because the parent node is node2d and arrow connects to node2d but this is referencing the child area2d
             {
 				arrow.WasHit = true; // note that arrow instead of arrowSpawn here is because Arrow arrow is defined in the if statement
+				hits++;
+				UpdateScore();
 
 				//int sound = GD.RandRange(0, HitSounds.Length - 1);
 				//_hitSound.Stream = HitSounds[sound];
@@ -214,11 +231,34 @@ public partial class Main : Control
 		if (area.GetParent() is Arrow arrow && !arrow.WasHit) // check if hte area2d param is an arrow 
 		{
             GD.Print("Miss: " + arrow.Action);
+			misses++;
+			UpdateScore();
             arrow.QueueFree(); // queuefree after reporting 
 			
 		}
 	}
+
+	public void UpdateScore()
+	{
+		GD.Print("does this work");
+		ScoreLabel.Text = $"Hits: {hits} " +
+			$"Misses: {misses}"; 
+	}
 	
+
+	private void UponSongFinished()
+	{
+		// what % of hits vs misses 
+		// 80% to pass to next stage 
+		int total = hits + misses;
+		float percent = hits / total; 
+		if (percent > 0.8)
+		{
+			bool passed = true;
+			GetTree().CreateTimer(3.0);
+			GetTree().ChangeSceneToFile(NextLevel);
+		}
+	}
 	// after finishing this i realized i didnt distinguish between like... if an arrow was hit or not 
 	// boolean...? if it was hit then set something to true, if not then it'll be deleted upon exiting the hitbox eventually regardless
 
