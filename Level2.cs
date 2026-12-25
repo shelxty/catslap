@@ -5,6 +5,7 @@ using System;
 using System.Diagnostics;
 using System.Reflection.Metadata.Ecma335;
 using System.Text.Json;
+using System.Threading.Tasks;
 
 public partial class Level2 : Control
 {
@@ -165,17 +166,17 @@ public partial class Level2 : Control
     }
 
 
-    private void UponSongFinished()
+    private async void UponSongFinished()
     {
         // what % of hits vs misses 
         // 80% to pass to next stage 
         total = hits + misses;
         float percent = (float)hits / total;
-        if (percent > 0.8f)
+        if (percent >= 0.8f)
         {
             GD.Print($"Percent: {percent}");
             bool passed = true;
-            GetTree().CreateTimer(3.0);
+            await Task.Delay(TimeSpan.FromSeconds(3)); // instead of using a timer, this just counts down 3 secs
             GetTree().ChangeSceneToFile(NextLevel);
         }
         else

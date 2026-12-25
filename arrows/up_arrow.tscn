@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://civcxab5r44nb"]
 
-[ext_resource type="PackedScene" uid="uid://d010o46ymimd7" path="res://parent_arrow.tscn" id="1_alovg"]
+[ext_resource type="PackedScene" uid="uid://d010o46ymimd7" path="res://arrows/parent_arrow.tscn" id="1_alovg"]
 [ext_resource type="Texture2D" uid="uid://quxtbl41ea1v" path="res://assets/tempassets/uparrowgreen.png" id="2_pvg34"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wggj8"]

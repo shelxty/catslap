@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d010o46ymimd7"]
 
-[ext_resource type="Script" uid="uid://cig32pkhguqgk" path="res://Arrow.cs" id="1_4eolo"]
+[ext_resource type="Script" uid="uid://cig32pkhguqgk" path="res://arrows/Arrow.cs" id="1_4eolo"]
 [ext_resource type="Texture2D" uid="uid://dysgbj4xvyoim" path="res://assets/tempassets/downarrowgreen.png" id="1_d1al0"]
 
 [node name="ParentArrow" type="Node2D" unique_id=1761168894]

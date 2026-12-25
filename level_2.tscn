@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://bjken3lgnwy65"]
 
 [ext_resource type="Script" uid="uid://ddyddq33y7bw7" path="res://Level2.cs" id="1_n7ypv"]
+[ext_resource type="PackedScene" uid="uid://civcxab5r44nb" path="res://arrows/up_arrow.tscn" id="2_ehv2h"]
+[ext_resource type="PackedScene" uid="uid://bd88qoer84ed0" path="res://arrows/down_arrow.tscn" id="3_15wb7"]
+[ext_resource type="PackedScene" uid="uid://d1q2j3q3gqq87" path="res://arrows/left_arrow.tscn" id="4_eoq84"]
 [ext_resource type="AudioStream" uid="uid://c52kyva6lx1hg" path="res://audio/audiotracks/minuet_in_g.ogg" id="5_n7ypv"]
+[ext_resource type="PackedScene" uid="uid://dttdxun2nipxn" path="res://arrows/right_arrow.tscn" id="5_yl73a"]
 [ext_resource type="Texture2D" uid="uid://byhksrrvy2ien" path="res://assets/tempassets/blackline_horizontal.png" id="6_s77qv"]
 [ext_resource type="AudioStream" uid="uid://b6wv55g8l7x0d" path="res://audio/tempaudio/meow/meow5.wav" id="7_5hnhx"]
 [ext_resource type="PackedScene" uid="uid://clc3fxy3owue0" path="res://pause_menu.tscn" id="8_78pok"]
@@ -20,6 +24,8 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.0272853, 1)
 script = ExtResource("1_n7ypv")
+ArrowScenes = Array[PackedScene]([ExtResource("2_ehv2h"), ExtResource("3_15wb7"), ExtResource("4_eoq84"), ExtResource("5_yl73a")])
+Transpose = -8
 
 [node name="Detector" type="Node2D" parent="." unique_id=1749055872]
 
