@@ -1,7 +1,9 @@
 using Godot;
+using Godot.Collections;
 using System;
 using System.Diagnostics;
 using System.Reflection.Metadata.Ecma335;
+using System.Text.Json;
 
 public partial class Main : Control
 {
@@ -10,11 +12,24 @@ public partial class Main : Control
 	[Export] public float SpawnY = -50f; // this is the spawn y-coordinates for the arrows
 	[Export] public float SpawnInterval = 0.8f; // secs b/w arrows
 
-	// [Export] public AudioStream[] HitSounds; // 5 sounds to cycle thru // nvm this didnt work because it kept cutting off the sounds
-	private AudioStreamPlayer _hitSound;
+	// 
+	[Export] public string ChartPath = "res://audio/charts/carol.json"; // the json file 
+    private Godot.Collections.Array _songChart; // the notes 
+	//
+	// asdkljas;dlkfjasldkfjasdlf how does one jsonnnnnnnnnnnn
+
+    // [Export] public AudioStream[] HitSounds; // 5 sounds to cycle thru // nvm this didnt work because it kept cutting off the sounds
+    private AudioStreamPlayer _hitSound;
+	private AudioStreamPlayer _music; // this plays the music!!!! carol of teh bells!!!! yay!!!!!1
+	
+	private int _nextNote = 0; // the next note to spawn 
+	private float _targetY; // hit zone height 
+
 
 	private Area2D _hitZone; // area where hits count (the area2d node in the main scene) 
 	public double _timer = 0; // time since last spawn
+
+	private Dictionary<string, int> lanes = new();
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready() // this runs once the moment the scene starts bc it's a ready func 
@@ -22,6 +37,45 @@ public partial class Main : Control
 		_hitZone = GetNode<Area2D>("Detector/Area2D"); // this finds the hit zone 
 		_hitSound = GetNode<AudioStreamPlayer>("HitSound"); // plays sound each time hit 
 		_hitZone.AreaExited += OnArrowExited; // are there any arrows leaving the hit zone 
+
+		_music = GetNode<AudioStreamPlayer>("Music");
+		_targetY = GetNode<CollisionShape2D>("Detector/Area2D/CollisionShape2D").GlobalPosition.Y; // this tis the zone height for where arrows can be hit 
+
+		//// make the dictionary of lanes 
+		//// uhhhhhhhhhhh okay so basically turn "left" to 0, "down" to 1, "up" to 2, "right" to 3 
+		//for (int i = 0; i < ArrowScenes.Length; i++) // this iterates over the 4 arrow scenes 
+		//{
+		//	Arrow temp = ArrowScenes[i].Instantiate<Arrow>(); 
+		//	lanes[temp.Action] = i;
+		//	temp.Free(); 
+		//	/* basically how this works: 
+		//	 * temp arrow is created (by order of left, down, up, right in arrowscenes, this is left)
+		//	 * lanes["left"] is set = 0
+		//	 * thus, the dictionary gets {left, 0}
+		//	 * and then the temp arrow gets destroyed
+		//	 * next one is {down, 1} and so on so forth
+		//	 */
+		// okay how do i like... font size 2 these comments
+		//}
+
+		
+		// parse the json file as a C# array 
+		var times = Json.ParseString(FileAccess.GetFileAsString(ChartPath)).AsGodotArray(); // something something i dont understand this
+
+		foreach (Variant time in times)
+		{
+			int lane = GD.RandRange(0, ArrowScenes.Length - 1); // basically picking a random lane of them all
+			Arrow arrow = ArrowScenes[lane].Instantiate<Arrow>(); // this instantiates an arrow in a random lane 
+			// the lane ofc is picked in the previous line 
+
+			arrow.HitTime = time.AsDouble();
+			arrow.TargetY = _targetY;
+			arrow.Position = new Vector2(LaneX[lane], 0); // this moves the arrow's position to (x, y) position (lanex[random int], y = 0) (it's their starting height)
+			AddChild(arrow); 
+			arrow.SetPosition(0);
+		}
+
+		_music.Play(); 
 	}
 
 	//// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -36,11 +90,26 @@ public partial class Main : Control
 
 	public override void _PhysicsProcess(double delta)
 	{
-		_timer += delta; // add passed time 
-		if (_timer > SpawnInterval)
+		//_timer += delta; // add passed time 
+		//if (_timer > SpawnInterval)
+		//{
+		//	_timer = 0; // reset timer to zero 
+		//	SpawnArrow(); // self-explanatory
+		//} // getting rid of the random generation of arrows after a timer
+
+		if (_music.Playing)
 		{
-			_timer = 0; // reset timer to zero 
-			SpawnArrow(); // self-explanatory
+			// the song clock is songtime
+			double SongTime = _music.GetPlaybackPosition() + AudioServer.GetTimeSinceLastMix() - AudioServer.GetOutputLatency(); 
+			
+			foreach(Node child in GetChildren()) // check main's children 
+			{
+				if (child is Arrow arrow)
+				{
+					arrow.SetPosition(SongTime); // if it's an arrow, set the position up there so that all the arrows spawn in at once
+				} // this way all we have to do is just adjust when they fall 
+			}
+
 		}
 
 		foreach(string action in new[] {"left", "right", "up", "down" })
@@ -52,22 +121,23 @@ public partial class Main : Control
 		}
 	}
 
-	private void SpawnArrow()
-	{
+	//private void SpawnArrow(double SongTime)
+	//{
+	//	//// pick a random lane for the arrow to spawn in 
+	//	//// int lane = ArrowScenes[Random.Next(ArrowScenes.Length - 1)]; // choose a random lane from them
+	//	//int lane = GD.RandRange(0, ArrowScenes.Length - 1); 
+
+	//	// holy crap this thing is just 90% comments atp 
+	//	// commented out the random lane for the arrow to spawn from because 
 
 
-
-		// pick a random lane for the arrow to spawn in 
-		// int lane = ArrowScenes[Random.Next(ArrowScenes.Length - 1)]; // choose a random lane from them
-		int lane = GD.RandRange(0, ArrowScenes.Length - 1); 
-
-        // var arrowSpawn = ArrowScenes.Instantiate<Arrow>() as Arrow; // yeah i dont think this works LOL
-        // var arrow1 = ArrowScenes.Instantiate(); // uhhhhh yeah not this either
-        // what i have to do is just pick a random arrow to spawn in which feels harder than it should be 
-        Arrow arrowSpawn = ArrowScenes[lane].Instantiate<Arrow>();
+ //       // var arrowSpawn = ArrowScenes.Instantiate<Arrow>() as Arrow; // yeah i dont think this works LOL
+ //       // var arrow1 = ArrowScenes.Instantiate(); // uhhhhh yeah not this either
+ //       // what i have to do is just pick a random arrow to spawn in which feels harder than it should be 
+ //       Arrow arrowSpawn = ArrowScenes[lane].Instantiate<Arrow>();
 		
-        arrowSpawn.Position = new Vector2(LaneX[lane], SpawnY);
-        AddChild(arrowSpawn);
+ //       arrowSpawn.Position = new Vector2(LaneX[lane], SpawnY);
+ //       AddChild(arrowSpawn);
 		// so arrowscenes is an array at heart (?) so i just need to get the index 
 
    //     if (arrowSpawn != null)
@@ -76,7 +146,7 @@ public partial class Main : Control
 			//// laneX is an array, lane is the position 
    //         AddChild(arrowSpawn);
    //     }
-    }
+   // }
 
 	//private void HitTest()
 	//{

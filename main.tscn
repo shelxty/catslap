@@ -5,13 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://bd88qoer84ed0" path="res://down_arrow.tscn" id="3_7mycd"]
 [ext_resource type="PackedScene" uid="uid://d1q2j3q3gqq87" path="res://left_arrow.tscn" id="4_272bh"]
 [ext_resource type="PackedScene" uid="uid://dttdxun2nipxn" path="res://right_arrow.tscn" id="5_5vw27"]
-[ext_resource type="AudioStream" uid="uid://cof7sjolmjgac" path="res://audio/meow2.wav" id="6_7mycd"]
+[ext_resource type="AudioStream" uid="uid://cof7sjolmjgac" path="res://audio/tempaudio/meow/meow2.wav" id="6_7mycd"]
 [ext_resource type="Texture2D" uid="uid://byhksrrvy2ien" path="res://assets/tempassets/blackline_horizontal.png" id="6_272bh"]
-[ext_resource type="AudioStream" uid="uid://dsinxgdd7inlu" path="res://audio/meow3_v2.wav" id="7_efxa6"]
-[ext_resource type="AudioStream" uid="uid://dp4vx3e47w50m" path="res://audio/meow4.wav" id="8_dg77c"]
-[ext_resource type="AudioStream" uid="uid://b6wv55g8l7x0d" path="res://audio/meow5.wav" id="9_ycdy4"]
-[ext_resource type="AudioStream" uid="uid://bga7a7qrpjs0c" path="res://audio/meow6.wav" id="10_w48qg"]
+[ext_resource type="AudioStream" uid="uid://dsinxgdd7inlu" path="res://audio/tempaudio/meow/meow3_v2.wav" id="7_efxa6"]
+[ext_resource type="AudioStream" uid="uid://dp4vx3e47w50m" path="res://audio/tempaudio/meow/meow4.wav" id="8_dg77c"]
+[ext_resource type="AudioStream" uid="uid://b6wv55g8l7x0d" path="res://audio/tempaudio/meow/meow5.wav" id="9_ycdy4"]
+[ext_resource type="AudioStream" uid="uid://bga7a7qrpjs0c" path="res://audio/tempaudio/meow/meow6.wav" id="10_w48qg"]
 [ext_resource type="PackedScene" uid="uid://clc3fxy3owue0" path="res://pause_menu.tscn" id="12_dg77c"]
+[ext_resource type="AudioStream" uid="uid://u10t6dtui6ew" path="res://audio/audiotracks/carolofthebells.ogg" id="13_ycdy4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5rbrh"]
 size = Vector2(1000, 92.63837)
@@ -71,3 +72,6 @@ volume_db = -7.0
 max_polyphony = 8
 
 [node name="PauseMenu" parent="." unique_id=1593485949 instance=ExtResource("12_dg77c")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=119270542]
+stream = ExtResource("13_ycdy4")
