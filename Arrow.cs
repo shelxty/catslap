@@ -21,6 +21,8 @@ public partial class Arrow : Node2D
     public double HitTime; // time it should be hit 
     public float TargetY; // height of the hit zone 
 
+    public int Semitones; // the note's pitch 
+
     public void SetPosition(double songTime)
     {
         float y = TargetY - (float)(HitTime - songTime) * Speed; // 

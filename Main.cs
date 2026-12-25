@@ -8,12 +8,15 @@ using System.Text.Json;
 public partial class Main : Control
 {
 	[Export] public PackedScene[] ArrowScenes; // 4 arrow scenes 
-	[Export] public float[] LaneX = { 300f, 400f, 500f, 600f }; // this is a 1d array of floats (their x-positions)
-	[Export] public float SpawnY = -50f; // this is the spawn y-coordinates for the arrows
-	[Export] public float SpawnInterval = 0.8f; // secs b/w arrows
+	[Export] public float[] LaneX = { 200f, 350f, 500f, 650f }; // this is a 1d array of floats (their x-positions)
+	//[Export] public float SpawnY = -50f; // this is the spawn y-coordinates for the arrows
+	//[Export] public float SpawnInterval = 0.8f; // secs b/w arrows
 
 	// 
 	[Export] public string ChartPath = "res://audio/charts/carol.json"; // the json file 
+
+	[Export] public int Transpose = 0; 
+
     private Godot.Collections.Array _songChart; // the notes 
 	//
 	// asdkljas;dlkfjasldkfjasdlf how does one jsonnnnnnnnnnnn
@@ -22,12 +25,12 @@ public partial class Main : Control
     private AudioStreamPlayer _hitSound;
 	private AudioStreamPlayer _music; // this plays the music!!!! carol of teh bells!!!! yay!!!!!1
 	
-	private int _nextNote = 0; // the next note to spawn 
+	//private int _nextNote = 0; // the next note to spawn 
 	private float _targetY; // hit zone height 
 
 
 	private Area2D _hitZone; // area where hits count (the area2d node in the main scene) 
-	public double _timer = 0; // time since last spawn
+	//public double _timer = 0; // time since last spawn
 
 	private Dictionary<string, int> lanes = new();
 
@@ -60,15 +63,18 @@ public partial class Main : Control
 
 		
 		// parse the json file as a C# array 
-		var times = Json.ParseString(FileAccess.GetFileAsString(ChartPath)).AsGodotArray(); // something something i dont understand this
+		var notes = Json.ParseString(FileAccess.GetFileAsString(ChartPath)).AsGodotArray(); // something something i dont understand this
 
-		foreach (Variant time in times)
+		foreach (Variant entry in notes)
 		{
+			var note = entry.AsGodotArray(); // for each entry in notes, assign it to note 
+
 			int lane = GD.RandRange(0, ArrowScenes.Length - 1); // basically picking a random lane of them all
 			Arrow arrow = ArrowScenes[lane].Instantiate<Arrow>(); // this instantiates an arrow in a random lane 
 			// the lane ofc is picked in the previous line 
 
-			arrow.HitTime = time.AsDouble();
+			arrow.HitTime = note[0].AsDouble(); // the first number in the [time, note] pair is here
+			arrow.Semitones = note[1].AsInt32(); // the second number in the [time, note] pair is the semitone 
 			arrow.TargetY = _targetY;
 			arrow.Position = new Vector2(LaneX[lane], 0); // this moves the arrow's position to (x, y) position (lanex[random int], y = 0) (it's their starting height)
 			AddChild(arrow); 
@@ -153,6 +159,30 @@ public partial class Main : Control
 	//	// check if an arrow's hit this space 
 	//	if 
 	//}
+
+	private void PlayMeow(int semitones)
+	{
+		var meow = new AudioStreamPlayer();
+		meow.Stream = _hitSound.Stream;
+		meow.VolumeDb = _hitSound.VolumeDb;
+
+		// okay so according to bing (cough) 
+		/* newnoteindex = ((startindex + semitones) mod 12 + 12) mod 12
+		 * c = 0, c# = 1, etc. and g = 7, g# = 8
+		 * we choose start note G = 7
+		 * semitone shift +4 (look at docs for reasoning as to why)
+		 * (7 + 4) mod 12 = 11 mod 12 = 11 
+		 * index 11 = B 
+		 * uhhh
+		 * 
+		 */
+		meow.PitchScale = Mathf.Pow(2f, (semitones + Transpose) / 12f);
+		meow.Finished += meow.QueueFree;
+
+		AddChild(meow);
+		meow.Play();
+
+	}
 
 	private void HitBoxEntered(string action) // im giving up i keep like... asdlkfjavdsflk;j i dont know how to signal in C#
 	{ // test if arrow is inside the hitbox rn 
