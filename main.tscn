@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://dp4vx3e47w50m" path="res://audio/meow4.wav" id="8_dg77c"]
 [ext_resource type="AudioStream" uid="uid://b6wv55g8l7x0d" path="res://audio/meow5.wav" id="9_ycdy4"]
 [ext_resource type="AudioStream" uid="uid://bga7a7qrpjs0c" path="res://audio/meow6.wav" id="10_w48qg"]
+[ext_resource type="PackedScene" uid="uid://clc3fxy3owue0" path="res://pause_menu.tscn" id="12_dg77c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5rbrh"]
 size = Vector2(1000, 92.63837)
@@ -68,3 +69,5 @@ texture = ExtResource("6_272bh")
 stream = SubResource("AudioStreamRandomizer_dg77c")
 volume_db = -7.0
 max_polyphony = 8
+
+[node name="PauseMenu" parent="." unique_id=1593485949 instance=ExtResource("12_dg77c")]

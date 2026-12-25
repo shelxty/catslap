@@ -15,14 +15,17 @@ process_mode = 3
 layer = 100
 script = ExtResource("1_mxa3g")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=882454200]
+[node name="Control" type="Control" parent="." unique_id=1772150696]
+z_index = 10
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Menu" type="VBoxContainer" parent="ColorRect" unique_id=1223627735]
+[node name="Menu" type="VBoxContainer" parent="Control" unique_id=1223627735]
+z_index = 11
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -36,28 +39,28 @@ offset_bottom = 208.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ContinueButton" type="TextureButton" parent="ColorRect/Menu" unique_id=1248277423]
+[node name="ContinueButton" type="TextureButton" parent="Control/Menu" unique_id=1248277423]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 texture_normal = ExtResource("2_e8sti")
 
-[node name="FAQButton" type="TextureButton" parent="ColorRect/Menu" unique_id=218063362]
+[node name="FAQButton" type="TextureButton" parent="Control/Menu" unique_id=218063362]
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("3_q2yj1")
 
-[node name="RestartButton" type="TextureButton" parent="ColorRect/Menu" unique_id=141065516]
+[node name="RestartButton" type="TextureButton" parent="Control/Menu" unique_id=141065516]
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("4_a32ks")
 
-[node name="QuitButton" type="TextureButton" parent="ColorRect/Menu" unique_id=40904809]
+[node name="QuitButton" type="TextureButton" parent="Control/Menu" unique_id=40904809]
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("5_g7dbl")
 
-[node name="Panel" type="Panel" parent="ColorRect" unique_id=1990577854]
+[node name="Panel" type="Panel" parent="Control" unique_id=1990577854]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -66,7 +69,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_42xcf")
 
-[node name="FAQBG" type="TextureRect" parent="ColorRect/Panel" unique_id=1635285064]
+[node name="FAQBG" type="TextureRect" parent="Control/Panel" unique_id=1635285064]
+z_index = 12
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -79,7 +83,7 @@ grow_horizontal = 2
 texture = ExtResource("6_lv42l")
 stretch_mode = 3
 
-[node name="GridContainer" type="GridContainer" parent="ColorRect/Panel/FAQBG" unique_id=988099588]
+[node name="GridContainer" type="GridContainer" parent="Control/Panel/FAQBG" unique_id=988099588]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -88,6 +92,6 @@ offset_left = -40.0
 offset_bottom = 40.0
 grow_horizontal = 0
 
-[node name="XButton" type="TextureButton" parent="ColorRect/Panel/FAQBG/GridContainer" unique_id=301516672]
+[node name="XButton" type="TextureButton" parent="Control/Panel/FAQBG/GridContainer" unique_id=301516672]
 layout_mode = 2
 texture_normal = ExtResource("7_ub45p")

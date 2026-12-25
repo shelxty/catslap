@@ -70,7 +70,6 @@ layout_mode = 2
 texture_normal = ExtResource("6_ginf8")
 
 [node name="FAQBG" type="TextureRect" parent="CanvasLayer/Panel" unique_id=1184937907]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

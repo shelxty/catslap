@@ -15,6 +15,7 @@ public partial class TitleScreen : Control
     public override void _Ready()
 	{
         faq_bg = GetNode<TextureRect>("CanvasLayer/Panel/FAQBG");
+        faq_bg.Visible = false; 
 
 		// the buttons
 		var StartButton = GetNode<TextureButton>("CanvasLayer/Panel/VBoxContainer/StartButton");
