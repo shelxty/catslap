@@ -25,7 +25,7 @@ grow_vertical = 2
 scale = Vector2(1.0272853, 1)
 script = ExtResource("1_ig7tw")
 ArrowScenes = Array[PackedScene]([ExtResource("2_lquwl"), ExtResource("3_7mycd"), ExtResource("4_272bh"), ExtResource("5_5vw27")])
-Transpose = 4
+Transpose = -8
 
 [node name="Detector" type="Node2D" parent="." unique_id=1749055872]
 

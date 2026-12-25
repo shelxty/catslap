@@ -10,8 +10,8 @@
 from decimal import Decimal
 
 # ---- SETTINGS: edit these ----
-INPUT_FILE = "CarolOfTheBellsBeatTimestamps2.txt"    # the file to clean
-OUTPUT_FILE = "CarolOfTheBellsBeatTimestamps3.txt"  # the cleaned copy (the original isn't changed)
+INPUT_FILE = "carol_full_melody.json"    # the file to clean
+OUTPUT_FILE = "carol_full_melody2.json"  # the cleaned copy (the original isn't changed)
 
 # Text to delete. Each item can be one character or a longer string.
 # Examples: " " is a space, "\t" is a tab.

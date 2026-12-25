@@ -13,7 +13,7 @@ public partial class Main : Control
 	//[Export] public float SpawnInterval = 0.8f; // secs b/w arrows
 
 	// 
-	[Export] public string ChartPath = "res://audio/charts/carol.json"; // the json file 
+	[Export] public string ChartPath = "res://audio/charts/carol_full_melody.json"; // the json file 
 
 	[Export] public int Transpose = 0; 
 
@@ -196,7 +196,8 @@ public partial class Main : Control
 
 				//int sound = GD.RandRange(0, HitSounds.Length - 1);
 				//_hitSound.Stream = HitSounds[sound];
-				_hitSound.Play(); // play sound if arrow was hit 
+				// _hitSound.Play(); // play sound if arrow was hit 
+				PlayMeow(arrow.Semitones); // replacing the hitsound with meow 
 				
 				
 				GD.Print("Arrow was hit: " + action); // output that an arrow was hit 
