@@ -15,7 +15,7 @@ public partial class Main : Control
 	// 
 	[Export] public string ChartPath = "res://audio/charts/carol_full_melody.json"; // the json file 
 
-	[Export] public int Transpose = 0;
+	[Export] public int Transpose = -8;
 
 	[Export] public string NextLevel = "res://level_2.tscn"; 
 
@@ -250,13 +250,19 @@ public partial class Main : Control
 	{
 		// what % of hits vs misses 
 		// 80% to pass to next stage 
-		int total = hits + misses;
-		float percent = hits / total; 
-		if (percent > 0.8)
+		total = hits + misses;
+		float percent = (float)hits / total; 
+		if (percent > 0.8f)
 		{
+			GD.Print($"Percent: {percent}");
 			bool passed = true;
 			GetTree().CreateTimer(3.0);
 			GetTree().ChangeSceneToFile(NextLevel);
+		}
+		else
+		{
+			GD.Print("You failed :(");
+			GetTree().ReloadCurrentScene();
 		}
 	}
 	// after finishing this i realized i didnt distinguish between like... if an arrow was hit or not 

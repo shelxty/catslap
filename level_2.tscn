@@ -1,9 +1,68 @@
 [gd_scene format=3 uid="uid://bjken3lgnwy65"]
 
-[node name="Level2" type="Control" unique_id=1371787174]
+[ext_resource type="Script" uid="uid://ddyddq33y7bw7" path="res://Level2.cs" id="1_n7ypv"]
+[ext_resource type="AudioStream" uid="uid://c52kyva6lx1hg" path="res://audio/audiotracks/minuet_in_g.ogg" id="5_n7ypv"]
+[ext_resource type="Texture2D" uid="uid://byhksrrvy2ien" path="res://assets/tempassets/blackline_horizontal.png" id="6_s77qv"]
+[ext_resource type="AudioStream" uid="uid://b6wv55g8l7x0d" path="res://audio/tempaudio/meow/meow5.wav" id="7_5hnhx"]
+[ext_resource type="PackedScene" uid="uid://clc3fxy3owue0" path="res://pause_menu.tscn" id="8_78pok"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rbrh"]
+size = Vector2(1000, 64.221375)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5rbrh"]
+
+[node name="Level2" type="Control" unique_id=1549292541]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1.0272853, 1)
+script = ExtResource("1_n7ypv")
+
+[node name="Detector" type="Node2D" parent="." unique_id=1749055872]
+
+[node name="Area2D" type="Area2D" parent="Detector" unique_id=596195610]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector/Area2D" unique_id=861174717]
+position = Vector2(468.22433, 483)
+scale = Vector2(1, 1.121122)
+shape = SubResource("RectangleShape2D_5rbrh")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=799907099]
+
+[node name="Container" type="Panel" parent="CanvasLayer" unique_id=489979404]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 150.0
+grow_horizontal = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Container" unique_id=56776355]
+position = Vector2(350, 70)
+sprite_frames = SubResource("SpriteFrames_5rbrh")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=2051954679]
+offset_left = -19.0
+offset_top = 419.0
+offset_right = 981.0
+offset_bottom = 456.0
+texture = ExtResource("6_s77qv")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1232732960]
+stream = ExtResource("7_5hnhx")
+max_polyphony = 8
+
+[node name="PauseMenu" parent="." unique_id=1593485949 instance=ExtResource("8_78pok")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=119270542]
+stream = ExtResource("5_n7ypv")
+volume_db = -21.0
+
+[node name="Label" type="Label" parent="." unique_id=140151994]
+layout_mode = 0
+offset_left = 7.787515
+offset_top = 155.0
+offset_right = 263.80206
+offset_bottom = 213.0
+theme_override_font_sizes/font_size = 30
