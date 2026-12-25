@@ -6,6 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://d1q2j3q3gqq87" path="res://arrows/left_arrow.tscn" id="4_272bh"]
 [ext_resource type="PackedScene" uid="uid://dttdxun2nipxn" path="res://arrows/right_arrow.tscn" id="5_5vw27"]
 [ext_resource type="Texture2D" uid="uid://byhksrrvy2ien" path="res://assets/tempassets/blackline_horizontal.png" id="6_272bh"]
+[ext_resource type="Texture2D" uid="uid://d26u10lrdgutl" path="res://assets/tempassets/uparrowOUTLINE.png" id="6_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://3vu0c57oy8qv" path="res://assets/tempassets/downarrowOUTLINE.png" id="7_w48qg"]
+[ext_resource type="Texture2D" uid="uid://bi0p7do4yw6dj" path="res://assets/tempassets/leftarrowOUTLINE.png" id="8_vivmo"]
+[ext_resource type="Texture2D" uid="uid://bemba38wrp8vb" path="res://assets/tempassets/rightarrowOUTLINE.png" id="9_2cqfq"]
 [ext_resource type="AudioStream" uid="uid://b6wv55g8l7x0d" path="res://audio/tempaudio/meow/meow5.wav" id="9_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://clc3fxy3owue0" path="res://pause_menu.tscn" id="12_dg77c"]
 [ext_resource type="AudioStream" uid="uid://u10t6dtui6ew" path="res://audio/audiotracks/carolofthebells.ogg" id="13_ycdy4"]
@@ -34,6 +38,31 @@ ArrowScenes = Array[PackedScene]([ExtResource("2_lquwl"), ExtResource("3_7mycd")
 position = Vector2(468.22433, 483)
 scale = Vector2(1, 1.121122)
 shape = SubResource("RectangleShape2D_5rbrh")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=676564231]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer2" unique_id=1208164727]
+offset_right = 2060.0
+offset_bottom = 512.0
+scale = Vector2(0.3, 0.3)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/HBoxContainer" unique_id=1441802600]
+layout_mode = 2
+texture = ExtResource("6_ycdy4")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer2/HBoxContainer" unique_id=375093372]
+layout_mode = 2
+texture = ExtResource("7_w48qg")
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer2/HBoxContainer" unique_id=1165710744]
+layout_mode = 2
+texture = ExtResource("8_vivmo")
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer2/HBoxContainer" unique_id=82389487]
+layout_mode = 2
+texture = ExtResource("9_2cqfq")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=799907099]
 
