@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dau1ktb8u45sb" path="res://assets/tempassets/tempstartbutton.png" id="4_jtfbd"]
 [ext_resource type="Texture2D" uid="uid://cffkp1abrjnqa" path="res://assets/tempassets/temp_faqbutton.png" id="5_8au8e"]
 [ext_resource type="Texture2D" uid="uid://d0gcrnodr0i0n" path="res://assets/tempassets/temp_quitbutton.png" id="6_ginf8"]
-[ext_resource type="Texture2D" uid="uid://cwht6gmlwsa0r" path="res://assets/tempassets/temp_faq.png" id="6_jtfbd"]
-[ext_resource type="Texture2D" uid="uid://e2i82t1kp7" path="res://assets/tempassets/temp_xbutton.png" id="7_8au8e"]
+[ext_resource type="Texture2D" uid="uid://dgxmfu2peli87" path="res://assets/screens/faq_screen.png" id="6_jtfbd"]
+[ext_resource type="Texture2D" uid="uid://c8m2ts4i5d5co" path="res://assets/buttons/x_button.png" id="7_8au8e"]
 
 [node name="TitleScreen" type="Control" unique_id=1374201323]
 layout_mode = 3
@@ -69,23 +69,23 @@ texture_normal = ExtResource("5_8au8e")
 layout_mode = 2
 texture_normal = ExtResource("6_ginf8")
 
-[node name="FAQBG" type="TextureRect" parent="CanvasLayer/Panel" unique_id=1184937907]
+[node name="FAQBG2" type="TextureRect" parent="CanvasLayer/Panel" unique_id=1595276678]
+z_index = 12
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -202.5
-offset_top = -162.0
-offset_right = 202.5
-offset_bottom = 162.0
+offset_left = -259.0
+offset_top = -174.0
+offset_right = 251.0
+offset_bottom = 152.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_jtfbd")
-stretch_mode = 3
 
-[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Panel/FAQBG" unique_id=2062666240]
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Panel/FAQBG2" unique_id=96872806]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -93,7 +93,11 @@ anchor_right = 1.0
 offset_left = -40.0
 offset_bottom = 40.0
 grow_horizontal = 0
+scale = Vector2(3, 3)
 
-[node name="XButton" type="TextureButton" parent="CanvasLayer/Panel/FAQBG/GridContainer" unique_id=1220987419]
+[node name="XButton" type="TextureButton" parent="CanvasLayer/Panel/FAQBG2/GridContainer" unique_id=478313209]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-20, 20)
 texture_normal = ExtResource("7_8au8e")
+stretch_mode = 0

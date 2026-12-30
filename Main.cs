@@ -14,11 +14,13 @@ public partial class Main : Control
 	//[Export] public float SpawnInterval = 0.8f; // secs b/w arrows
 
 	// 
-	[Export] public string ChartPath = "res://audio/charts/carol_full_melody.json"; // the json file 
+	[Export] public string ChartPath = "res://audio/charts/saseendran_full_melody.json"; // the json file 
 
 	[Export] public int Transpose = -8;
 
-	[Export] public string NextLevel = "res://level_2.tscn"; 
+	[Export] public string NextLevel = "res://level_2.tscn";
+
+	// [Export] public Vector2 OutlineSize = new Vector2(120, 120);
 
     private Godot.Collections.Array _songChart; // the notes 
 	//
@@ -36,6 +38,8 @@ public partial class Main : Control
 	//public double _timer = 0; // time since last spawn
 
 	private Dictionary<string, int> lanes = new();
+
+	private CatAnim catAnim; 
 
 
 	
@@ -59,24 +63,26 @@ public partial class Main : Control
 
 		ScoreLabel = GetNode<Label>("Label");
 
-		//// make the dictionary of lanes 
-		//// uhhhhhhhhhhh okay so basically turn "left" to 0, "down" to 1, "up" to 2, "right" to 3 
-		//for (int i = 0; i < ArrowScenes.Length; i++) // this iterates over the 4 arrow scenes 
-		//{
-		//	Arrow temp = ArrowScenes[i].Instantiate<Arrow>(); 
-		//	lanes[temp.Action] = i;
-		//	temp.Free(); 
-		//	/* basically how this works: 
-		//	 * temp arrow is created (by order of left, down, up, right in arrowscenes, this is left)
-		//	 * lanes["left"] is set = 0
-		//	 * thus, the dictionary gets {left, 0}
-		//	 * and then the temp arrow gets destroyed
-		//	 * next one is {down, 1} and so on so forth
-		//	 */
-		// okay how do i like... font size 2 these comments
-		//}
+        catAnim = GetNode<CatAnim>("CanvasLayer/Container/CatSpritesheet");
 
-		_music.Finished += UponSongFinished;
+        //// make the dictionary of lanes 
+        //// uhhhhhhhhhhh okay so basically turn "left" to 0, "down" to 1, "up" to 2, "right" to 3 
+        //for (int i = 0; i < ArrowScenes.Length; i++) // this iterates over the 4 arrow scenes 
+        //{
+        //	Arrow temp = ArrowScenes[i].Instantiate<Arrow>(); 
+        //	lanes[temp.Action] = i;
+        //	temp.Free(); 
+        //	/* basically how this works: 
+        //	 * temp arrow is created (by order of left, down, up, right in arrowscenes, this is left)
+        //	 * lanes["left"] is set = 0
+        //	 * thus, the dictionary gets {left, 0}
+        //	 * and then the temp arrow gets destroyed
+        //	 * next one is {down, 1} and so on so forth
+        //	 */
+        // okay how do i like... font size 2 these comments
+        //}
+
+        _music.Finished += UponSongFinished;
 
 		// parse the json file as a C# array 
 		var notes = Json.ParseString(FileAccess.GetFileAsString(ChartPath)).AsGodotArray(); // something something i dont understand this
@@ -87,6 +93,7 @@ public partial class Main : Control
 
 			int lane = GD.RandRange(0, ArrowScenes.Length - 1); // basically picking a random lane of them all
 			Arrow arrow = ArrowScenes[lane].Instantiate<Arrow>(); // this instantiates an arrow in a random lane 
+			// arrow.Layer = 5;
 			// the lane ofc is picked in the previous line 
 
 			arrow.HitTime = note[0].AsDouble(); // the first number in the [time, note] pair is here
@@ -112,14 +119,16 @@ public partial class Main : Control
 
 	public override void _PhysicsProcess(double delta)
 	{
-		//_timer += delta; // add passed time 
-		//if (_timer > SpawnInterval)
-		//{
-		//	_timer = 0; // reset timer to zero 
-		//	SpawnArrow(); // self-explanatory
-		//} // getting rid of the random generation of arrows after a timer
+        //_timer += delta; // add passed time 
+        //if (_timer > SpawnInterval)
+        //{
+        //	_timer = 0; // reset timer to zero 
+        //	SpawnArrow(); // self-explanatory
+        //} // getting rid of the random generation of arrows after a timer
 
-		if (_music.Playing)
+        bool notesNear = false; // this is to see if we should play which spritesheet animation for cat 
+
+        if (_music.Playing)
 		{
 			// the song clock is songtime
 			double SongTime = _music.GetPlaybackPosition() + AudioServer.GetTimeSinceLastMix() - AudioServer.GetOutputLatency(); 
@@ -129,8 +138,16 @@ public partial class Main : Control
 				if (child is Arrow arrow)
 				{
 					arrow.SetPosition(SongTime); // if it's an arrow, set the position up there so that all the arrows spawn in at once
-				} // this way all we have to do is just adjust when they fall 
+
+                    // notesnear is only true if the arrow hit time is less than 1 second away, so...
+                    if (Mathf.Abs(arrow.HitTime - SongTime) < 1.0)
+                    {
+                        notesNear = true;
+                    }
+
+                } // this way all we have to do is just adjust when they fall 
 			}
+			catAnim.UpdateAnim(notesNear);
 
 		}
 
@@ -197,6 +214,7 @@ public partial class Main : Control
 
 		AddChild(meow);
 		meow.Play();
+		
 
 	}
 
@@ -216,6 +234,7 @@ public partial class Main : Control
 				//_hitSound.Stream = HitSounds[sound];
 				// _hitSound.Play(); // play sound if arrow was hit 
 				PlayMeow(arrow.Semitones); // replacing the hitsound with meow 
+				catAnim.Stomp(); 
 				
 				
 				GD.Print("Arrow was hit: " + action); // output that an arrow was hit 
@@ -243,15 +262,18 @@ public partial class Main : Control
 	{
 		GD.Print("does this work");
 		ScoreLabel.Text = $"Hits: {hits} " +
-			$"Misses: {misses}"; 
+			$"\nMisses: {misses}"; 
 	}
 	
 
 	private async void UponSongFinished()
 	{
-		// what % of hits vs misses 
-		// 80% to pass to next stage 
-		total = hits + misses;
+        // after song finishes, set cat animation back to tail flick
+        catAnim.UpdateAnim(false);
+
+        // what % of hits vs misses 
+        // 80% to pass to next stage 
+        total = hits + misses;
 		float percent = (float)hits / total; 
 		if (percent >= 0.8f)
 		{

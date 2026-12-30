@@ -11,13 +11,12 @@
 [ext_resource type="Texture2D" uid="uid://bi0p7do4yw6dj" path="res://assets/tempassets/leftarrowOUTLINE.png" id="8_vivmo"]
 [ext_resource type="Texture2D" uid="uid://bemba38wrp8vb" path="res://assets/tempassets/rightarrowOUTLINE.png" id="9_2cqfq"]
 [ext_resource type="AudioStream" uid="uid://b6wv55g8l7x0d" path="res://audio/tempaudio/meow/meow5.wav" id="9_ycdy4"]
+[ext_resource type="PackedScene" uid="uid://c6evn82cu7k0g" path="res://cat_spritesheet.tscn" id="10_w48qg"]
 [ext_resource type="PackedScene" uid="uid://clc3fxy3owue0" path="res://pause_menu.tscn" id="12_dg77c"]
-[ext_resource type="AudioStream" uid="uid://u10t6dtui6ew" path="res://audio/audiotracks/carolofthebells.ogg" id="13_ycdy4"]
+[ext_resource type="AudioStream" uid="uid://bl8jwxpooj4et" path="res://audio/audiotracks/saseendran_all_major_seventh.ogg" id="13_ycdy4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5rbrh"]
 size = Vector2(1000, 64.221375)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_5rbrh"]
 
 [node name="Main" type="Control" unique_id=1549292541]
 layout_mode = 3
@@ -39,29 +38,27 @@ position = Vector2(468.22433, 483)
 scale = Vector2(1, 1.121122)
 shape = SubResource("RectangleShape2D_5rbrh")
 
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=676564231]
+[node name="GridContainer" type="Node2D" parent="." unique_id=257808204]
+scale = Vector2(0.9734394, 1)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer2" unique_id=1208164727]
-offset_right = 2060.0
-offset_bottom = 512.0
-scale = Vector2(0.3, 0.3)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/HBoxContainer" unique_id=1441802600]
-layout_mode = 2
+[node name="UpContainer" type="Sprite2D" parent="GridContainer" unique_id=110115046]
+position = Vector2(200, 450)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("6_ycdy4")
 
-[node name="TextureRect2" type="TextureRect" parent="CanvasLayer2/HBoxContainer" unique_id=375093372]
-layout_mode = 2
+[node name="DownContainer" type="Sprite2D" parent="GridContainer" unique_id=1250118319]
+position = Vector2(350, 450)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("7_w48qg")
 
-[node name="TextureRect3" type="TextureRect" parent="CanvasLayer2/HBoxContainer" unique_id=1165710744]
-layout_mode = 2
+[node name="LeftContainer" type="Sprite2D" parent="GridContainer" unique_id=1092360102]
+position = Vector2(500, 450)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("8_vivmo")
 
-[node name="TextureRect4" type="TextureRect" parent="CanvasLayer2/HBoxContainer" unique_id=82389487]
-layout_mode = 2
+[node name="RightContainer" type="Sprite2D" parent="GridContainer" unique_id=566755428]
+position = Vector2(650, 450)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("9_2cqfq")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=799907099]
@@ -72,9 +69,8 @@ anchor_right = 1.0
 offset_bottom = 150.0
 grow_horizontal = 2
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Container" unique_id=56776355]
-position = Vector2(350, 70)
-sprite_frames = SubResource("SpriteFrames_5rbrh")
+[node name="CatSpritesheet" parent="CanvasLayer/Container" unique_id=1333626770 instance=ExtResource("10_w48qg")]
+position = Vector2(852.99994, 79.00001)
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=2051954679]
 offset_left = -19.0

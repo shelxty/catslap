@@ -29,7 +29,7 @@ public partial class TitleScreen : Control
 		// teh textures
 
 		// this is such bad code oml im just doing the same thing for everything
-		var FAQ_XButton = GetNode<TextureButton>("CanvasLayer/Panel/FAQBG/GridContainer/XButton");
+		var FAQ_XButton = GetNode<TextureButton>("CanvasLayer/Panel/FAQBG2/GridContainer/XButton");
         FAQ_XButton.Pressed += FAQ_XButton_Pressed;
 
 
@@ -38,7 +38,8 @@ public partial class TitleScreen : Control
 
     private void FAQ_XButton_Pressed()
     {
-		faq_bg.Visible = false; 
+		faq_bg.Visible = false;
+        
     }
 
     private void QuitButton_Pressed()

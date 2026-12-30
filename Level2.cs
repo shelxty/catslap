@@ -38,6 +38,8 @@ public partial class Level2 : Control
 
     private Dictionary<string, int> lanes = new();
 
+    private CatAnim catAnim;
+
 
 
 
@@ -59,6 +61,7 @@ public partial class Level2 : Control
         _targetY = GetNode<CollisionShape2D>("Detector/Area2D/CollisionShape2D").GlobalPosition.Y; // this tis the zone height for where arrows can be hit 
 
         ScoreLabel = GetNode<Label>("Label");
+        catAnim = GetNode<CatAnim>("CanvasLayer/Container/CatSpritesheet");
 
         _music.Finished += UponSongFinished;
 
@@ -88,6 +91,8 @@ public partial class Level2 : Control
     {
         if (_music.Playing)
         {
+            bool notesNear = false; // this is to see if we should play which spritesheet animation for cat 
+
             // the song clock is songtime
             double SongTime = _music.GetPlaybackPosition() + AudioServer.GetTimeSinceLastMix() - AudioServer.GetOutputLatency();
 
@@ -96,8 +101,15 @@ public partial class Level2 : Control
                 if (child is Arrow arrow)
                 {
                     arrow.SetPosition(SongTime); // if it's an arrow, set the position up there so that all the arrows spawn in at once
+
+                    // notesnear is only true if the arrow hit time is less than 1 second away, so...
+                    if (Mathf.Abs(arrow.HitTime - SongTime) < 1.0)
+                    {
+                        notesNear = true; 
+                    }
                 } // this way all we have to do is just adjust when they fall 
             }
+            catAnim.UpdateAnim(notesNear);
 
         }
 
@@ -120,6 +132,7 @@ public partial class Level2 : Control
 
         AddChild(meow);
         meow.Play();
+        // catAnim.Stomp();
 
     }
 
@@ -135,6 +148,7 @@ public partial class Level2 : Control
                 hits++;
                 UpdateScore();
                 PlayMeow(arrow.Semitones); // replacing the hitsound with meow 
+                catAnim.Stomp(); 
 
 
                 GD.Print("Arrow was hit: " + action); // output that an arrow was hit 
@@ -162,12 +176,15 @@ public partial class Level2 : Control
     {
         GD.Print("does this work");
         ScoreLabel.Text = $"Hits: {hits} " +
-            $"Misses: {misses}";
+            $"\nMisses: {misses}";
     }
 
 
     private async void UponSongFinished()
     {
+        // after song finishes, set cat animation back to tail flick
+        catAnim.UpdateAnim(false);
+
         // what % of hits vs misses 
         // 80% to pass to next stage 
         total = hits + misses;

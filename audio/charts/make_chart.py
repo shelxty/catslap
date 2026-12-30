@@ -2,7 +2,7 @@ import mido  # reads MIDI files
 
 notes = []  # [time, note number] pairs
 time = 0  # seconds so far
-for msg in mido.MidiFile("minuet_midi.mid"):  # every MIDI message, in order
+for msg in mido.MidiFile("all_major_seventh_midi.mid"):  # every MIDI message, in order
     time += msg.time  # seconds since the previous message
     if msg.type == "note_on" and msg.velocity >= 45:  # a note starting, not too faint
         n = msg.note  # its note number
@@ -23,5 +23,5 @@ notes = spaced
 
 lines = [f"  [{t:.2f}, {n - 67}]" for t, n in notes]  # [time, semitones from G]
 # N - 67 GUYS OMG OMG OGM OGMOGM OGM OGM 67 67676767676767 67767676767676767 67 6767 676776677676 
-with open("minuet_full_melody.json", "w") as f:  # create the output file
+with open("saseendran_full_melody.json", "w") as f:  # create the output file
     f.write("[\n" + ",\n".join(lines) + "\n]\n")  # save as JSON

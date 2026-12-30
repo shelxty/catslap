@@ -1,0 +1,5 @@
+ESP UOT -> FTDI RX
+ESP UOR -> FTDI TX
+ESP 5V or VCC -> FTDI VCC 
+
+ESP IO0 to ESP GND (yes, ESP twice)
