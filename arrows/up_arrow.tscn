@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://civcxab5r44nb"]
 
 [ext_resource type="PackedScene" uid="uid://d010o46ymimd7" path="res://arrows/parent_arrow.tscn" id="1_alovg"]
-[ext_resource type="Texture2D" uid="uid://quxtbl41ea1v" path="res://assets/tempassets/uparrowgreen.png" id="2_pvg34"]
+[ext_resource type="Texture2D" uid="uid://db5mjcb4kvmu5" path="res://assets/arrows/arrow_up.png" id="2_s61le"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wggj8"]
 size = Vector2(69, 223)
@@ -10,7 +10,7 @@ size = Vector2(69, 223)
 Action = "up"
 
 [node name="ArrowDown" parent="." index="0" unique_id=371048355]
-texture = ExtResource("2_pvg34")
+texture = ExtResource("2_s61le")
 
 [node name="Up" type="Area2D" parent="." index="1" unique_id=1318609616]
 
