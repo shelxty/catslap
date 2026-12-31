@@ -5,6 +5,8 @@ using Godot.Collections;
 using System;
 using System.Diagnostics;
 using System.Reflection.Metadata.Ecma335;
+using System.Runtime.ExceptionServices;
+using System.Runtime.InteropServices.JavaScript;
 using System.Text.Json;
 using System.Threading.Tasks;
 
@@ -24,6 +26,7 @@ public partial class Level : Control
         GD.Load<PackedScene>("res://arrows/left_arrow.tscn"), 
         GD.Load<PackedScene>("res://arrows/right_arrow.tscn")
     }; // lowkey yeah just define them here instead of dragging them into the inspector 
+    private Dictionary<string, Sprite2D> ArrowContainers = new();
 
     [Export] public float[] LaneX = { 200f, 350f, 500f, 650f };
 
@@ -52,8 +55,22 @@ public partial class Level : Control
     private Label ScoreLabel;
 
 
+    private ResultsScreen ResultsScreen;
 
-    private ResultsScreen ResultsScreen; 
+
+    // scoring and combos and stuffs
+    [Export] public double PerfectWindow = 0.06;
+    [Export] public double GoodWindow = 0.15;
+    private double SongTime = 0;
+    private float score = 0;
+    private float accuracyPoints = 0;
+    private int combo = 0;
+    private int maxCombo = 0;
+    private int perfectHits = 0;
+    private int goodHits = 0;
+    private int missedHits = 0;
+    private int wrongHits = 0;
+    private int totalNotes = 0;
 
     // aldsfja;lsdfjalsdkfj
 
@@ -72,9 +89,13 @@ public partial class Level : Control
         catAnim = GetNode<CatAnim>("CanvasLayer/Container/CatSpritesheet");
         ResultsScreen = GetNode<ResultsScreen>("ResultsScreen");
 
+        foreach (string outline in new[] {"up", "down", "left", "right" })
+        {
+            ArrowContainers[outline] = GetNode<Sprite2D>($"GridContainer/{outline.Capitalize()}Container"); // instead of setting each arrow container individually manually
+        }
+
         // parse the json file as a C# array 
         var notes = Json.ParseString(FileAccess.GetFileAsString(ChartPath)).AsGodotArray(); // something something i dont understand this
-        
 
         foreach (Variant entry in notes)
         {
@@ -181,10 +202,93 @@ public partial class Level : Control
         }
     }
 
-    public void UpdateScore()
+    private float Coverage(Arrow arrow) // this returns a value from 0 to 1 
+    {
+        Sprite2D container = ArrowContainers[arrow.Action];
+        Rect2 box = container.GetGlobalTransform() * container.GetRect(); // get the container's rectangle outline
+        return box.Intersection(arrow.GetSpriteRect()).Area / box.Area; // the intersection between the area of the arrow's sprite, and the arrowcontainer's sprite
+    }
+
+    private void Miss(Arrow arrow) // if an arrow was missed, this is called
+    {
+        arrow.WasHit = true;
+        missedHits++;
+        combo = 0;
+        UpdateLabel("Missed!");
+        arrow.QueueFree(); // get rid of it now!
+    }
+
+    private void ScoreHit(string action) // score the hit that was hit, not like "score! team macedonia for the win!" type s**t yk
+    {
+        // what i have to do is...
+        /* - perfect multiplier (3x) & math for it (+1 combo)
+         * - good multiplier (1x) & math for it (+1 combo)
+         * - miss (resets combo)
+         * - wrong press (-1 point, resets combo)
+         * i wrote the logic for this in the google doc & will be in the readme too 
+         */
+        double furthestGap = GoodWindow;
+        Arrow target = null;
+
+        foreach (Node child in GetChildren())
+        {    
+            if (child is Arrow arrow && !arrow.WasHit && arrow.Action == action) // check for the arrows ;;;;;;;;;;;;
+            {
+                // double gap = Mathf.Abs(arrow.HitTime - SongTime);
+                target = arrow; // first arrow is the target arrow 
+                break; 
+            }
+        }
+        float coverage;
+        if (target == null)
+        {
+            coverage = 0f;
+        }
+        else if (target != null)
+        {
+            coverage = Coverage(target);
+        }
+
+        // now for a crap ton of if/else...
+        if (coverage <= 0f)
+        {
+            wrongHits++;
+            combo = 0;
+            score--;
+            UpdateScore("Wrong!");
+            return;
+        }
+        if (coverage < GoodWindow)
+        {
+            Miss(target);
+            return;
+        }
+        if (coverage >= PerfectWindow) // don't add goodwindow (add it in the else) bc otherwise it'll call both perfect and good lolz
+        {
+            perfectHits++;
+            combo++;
+            score += (3f * (1f + 0.5f * (combo - 1))); // score multiplier for combos 
+            UpdateScore("Perfect hit!");
+        }
+        else
+        {
+            goodHits++;
+            combo = 0; // a good hit breaks the combo 
+            score += 1f;
+            UpdateScore("Good hit!");
+        }
+
+        target.WasHit = true; // mark it for arrow.cs
+        PlayMeow(target.Semitones); // meow 
+        // i should just start commenting like that
+        catAnim.Stomp();
+        target.QueueFree(); // remove the arrow 
+    }
+
+    public void UpdateScore(string judgement)
     {
         GD.Print("does this work");
-        ScoreLabel.Text = $"Hits: {hits}" + $"\nMisses: {misses}";
+        ScoreLabel.Text = $"Hits: {hits}" + $"\nMisses: {misses}" + $"\n{judgement}";
     }
 
 
