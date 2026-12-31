@@ -14,7 +14,7 @@ public partial class TitleScreen : Control
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
 	{
-        faq_bg = GetNode<TextureRect>("CanvasLayer/Panel/FAQBG");
+        faq_bg = GetNode<TextureRect>("CanvasLayer/Panel/FAQBG2");
         faq_bg.Visible = false; 
 
 		// the buttons

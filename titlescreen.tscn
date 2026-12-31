@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://d0gcrnodr0i0n" path="res://assets/tempassets/temp_quitbutton.png" id="6_ginf8"]
 [ext_resource type="Texture2D" uid="uid://dgxmfu2peli87" path="res://assets/screens/faq_screen.png" id="6_jtfbd"]
 [ext_resource type="Texture2D" uid="uid://c8m2ts4i5d5co" path="res://assets/buttons/x_button.png" id="7_8au8e"]
+[ext_resource type="FontFile" uid="uid://cls735h63yct3" path="res://assets/fonts/LowresPixel-Regular.otf" id="8_8au8e"]
 
 [node name="TitleScreen" type="Control" unique_id=1374201323]
 layout_mode = 3
@@ -90,14 +91,37 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
+offset_left = -90.0
+offset_top = 50.0
+offset_right = -70.0
+offset_bottom = 70.0
 grow_horizontal = 0
 scale = Vector2(3, 3)
+offset_transform_position = Vector2(-5, 0)
 
 [node name="XButton" type="TextureButton" parent="CanvasLayer/Panel/FAQBG2/GridContainer" unique_id=478313209]
 layout_mode = 2
-offset_transform_enabled = true
 offset_transform_position = Vector2(-20, 20)
 texture_normal = ExtResource("7_8au8e")
 stretch_mode = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Panel/FAQBG2" unique_id=755948515]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = 51.0
+offset_right = -90.0
+offset_bottom = -37.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_colors/default_color = Color(0.46506208, 0.22649446, 0.045612052, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/normal_font = ExtResource("8_8au8e")
+theme_override_font_sizes/normal_font_size = 25
+text = "[WASD] or arrow keys to hit notes
+
+[Escape] to pause mid-play (yes, mom, you can pause this online game!)"
